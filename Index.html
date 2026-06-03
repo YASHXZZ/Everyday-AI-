@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusNode | Productivity Engine</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0f;
+            --panel-bg: #15151a;
+            --accent-glow: #00ffcc;
+            --text-main: #e0e0e0;
+            --text-muted: #888899;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .dashboard-container {
+            width: 100%;
+            max-width: 1200px;
+            aspect-ratio: 16/9; /* Perfect cinematic ratio */
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 1.5rem;
+        }
+        .header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .status-badge {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 204, 0.1);
+            color: var(--accent-glow);
+            border: 1px solid var(--accent-glow);
+            border-radius: 4px;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+        }
+        .panel {
+            background-color: var(--panel-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .panel h2 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .stat-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent-glow);
+            margin-top: auto;
+            text-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+        }
+        .center-console {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, var(--panel-bg) 0%, var(--bg-color) 100%);
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            box-shadow: inset 0 0 50px rgba(0, 255, 204, 0.05);
+        }
+        .engine-ring {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 2px dashed var(--text-muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: spin 30s linear infinite;
+        }
+        .engine-core {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(0, 255, 204, 0.1);
+            border-radius: 50%;
+            border: 2px solid var(--accent-glow);
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.5);
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 100% { transform: scale(1.05); box-shadow: 0 0 50px rgba(0, 255, 204, 0.8); } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>FocusNode // UI Engine</h1>
+            <div class="status-badge">NODE ACTIVE</div>
+        </header>
+
+        <div class="panel left-panel">
+            <h2>Current Session</h2>
+            <p>Task: Algorithm Optimization</p>
+            <p>Status: Mining Focus...</p>
+            <div class="stat-value">20:00</div>
+        </div>
+
+        <div class="panel center-console">
+            <div class="engine-ring">
+                <div class="engine-core"></div>
+            </div>
+        </div>
+
+        <div class="panel right-panel">
+            <h2>Total Focus Mined</h2>
+            <p>Network Contribution: High</p>
+            <div class="stat-value">1,450</div>
+        </div>
+    </div>
+</body>
+</html>
